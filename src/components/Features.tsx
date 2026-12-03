@@ -54,10 +54,9 @@ const Features = () => {
 
         <div className="spatial-workflow-grid">
           {steps.map((step, index) => (
-            <div
+            <article
               key={index}
               className="spatial-editorial-card spatial-workflow-card spatial-card"
-              role="article"
               aria-labelledby={`step-title-${index}`}
             >
               <div className="text-left">
@@ -77,7 +76,7 @@ const Features = () => {
                   {step.description}
                 </p>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>

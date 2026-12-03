@@ -19,7 +19,7 @@ const ContactPage = () => {
             <p className="spatial-kicker mb-5">
               {isFrench ? 'Parlons de votre prochaine étape' : 'Let’s discuss your next step'}
             </p>
-            <h1 tabIndex={-1} className="spatial-heading focus:outline-none">
+            <h1 tabIndex={-1} className="spatial-heading">
               {isFrench ? 'Construisez un parcours de conformité lisible et actionnable.' : 'Build a compliance path your team can understand and act on.'}
             </h1>
             <p className="spatial-copy mx-auto mt-6 max-w-3xl text-xl">

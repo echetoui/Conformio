@@ -63,7 +63,7 @@ export function Hero() {
       <div className="spatial-container grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
         <div className="pt-4 md:pt-10">
           <p className="spatial-kicker mb-5">Conformio Spatial Intelligence</p>
-          <h1 tabIndex={-1} className="spatial-heading max-w-3xl focus:outline-none">
+          <h1 tabIndex={-1} className="spatial-heading max-w-3xl">
             {t('hero.title')}
           </h1>
           <p className="spatial-copy mt-6 max-w-2xl text-lg md:text-xl">

@@ -192,7 +192,7 @@ const MethodPage = () => {
         <div className="spatial-container px-[var(--spatial-page-gutter)] py-16 sm:py-24">
           <header className="mx-auto max-w-4xl text-center">
             <p className="spatial-kicker mb-5">Conformio Method</p>
-            <h1 tabIndex={-1} className="spatial-heading focus:outline-none">{isFrench ? 'Une méthode claire pour piloter votre conformité' : 'A clear method for leading compliance'}</h1>
+            <h1 tabIndex={-1} className="spatial-heading">{isFrench ? 'Une méthode claire pour piloter votre conformité' : 'A clear method for leading compliance'}</h1>
             <p className="spatial-copy mx-auto mt-6 max-w-3xl text-xl">
               {isFrench
                 ? 'Passez d’exigences dispersées à des priorités, des responsables et des preuves faciles à suivre.'

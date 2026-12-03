@@ -171,6 +171,7 @@ function TrialForm() {
           transition={{ delay: 0.2 }}
           onSubmit={handleSubmit(onSubmit)}
           className="glass-panel space-y-6 rounded-2xl p-6 md:p-8"
+          aria-busy={isSubmitting}
         >
           <div>
             <label htmlFor="fullName" className="mb-1 block text-sm font-medium text-slate-200">
@@ -184,7 +185,7 @@ function TrialForm() {
               aria-describedby={errors.fullName ? "fullName-error" : undefined}
               {...register('fullName')}
               className="w-full rounded-lg border border-white/15 bg-white/[0.06] px-4 py-2 text-slate-100 placeholder:text-slate-500 focus:border-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-300/40"
-              placeholder="Jean Dupont"
+              placeholder="Jean Dupont…"
             />
             {errors.fullName && (
               <p id="fullName-error" className="mt-1 text-sm text-rose-300">{errors.fullName.message}</p>
@@ -203,7 +204,7 @@ function TrialForm() {
               aria-describedby={errors.email ? "email-error" : undefined}
               {...register('email')}
               className="w-full rounded-lg border border-white/15 bg-white/[0.06] px-4 py-2 text-slate-100 placeholder:text-slate-500 focus:border-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-300/40"
-              placeholder="jean@entreprise.com"
+              placeholder="jean@entreprise.com…"
             />
             {errors.email && (
               <p id="email-error" className="mt-1 text-sm text-rose-300">{errors.email.message}</p>
@@ -222,7 +223,7 @@ function TrialForm() {
               aria-describedby={errors.companyName ? "companyName-error" : undefined}
               {...register('companyName')}
               className="w-full rounded-lg border border-white/15 bg-white/[0.06] px-4 py-2 text-slate-100 placeholder:text-slate-500 focus:border-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-300/40"
-              placeholder="Entreprise Inc."
+              placeholder="Entreprise Inc.…"
             />
             {errors.companyName && (
               <p id="companyName-error" className="mt-1 text-sm text-rose-300">{errors.companyName.message}</p>
@@ -295,10 +296,11 @@ function TrialForm() {
           <button
             type="submit"
             disabled={isSubmitting}
+            aria-live="polite"
             className="spatial-button w-full disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isSubmitting
-              ? (language === 'fr' ? 'Envoi en cours...' : 'Sending...')
+              ? (language === 'fr' ? 'Envoi en cours…' : 'Sending…')
               : (language === 'fr' ? 'Commencer l\'essai gratuit' : 'Start free trial')}
           </button>
 

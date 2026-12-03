@@ -66,9 +66,8 @@ export function App() {
       return;
     }
 
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     requestAnimationFrame(() => {
-      document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true });
+      document.querySelector<HTMLElement>('main h1')?.focus();
     });
   }, [location.pathname]);
 

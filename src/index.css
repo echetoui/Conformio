@@ -29,14 +29,14 @@
   .card {
     @apply rounded-xl bg-bg/80 backdrop-blur-sm border border-primary/10 
            shadow-lg shadow-primary/5 hover:shadow-xl hover:shadow-primary/10 
-           transition-all duration-300 hover:-translate-y-1;
+           transition-[box-shadow,transform] duration-300 hover:-translate-y-1;
   }
 
   /* Buttons */
   .btn-primary {
     @apply px-6 py-3 bg-primary hover:bg-primary-dark text-white 
            rounded-lg shadow-lg shadow-primary/20 hover:shadow-primary/30 
-           transition-all duration-200 flex items-center justify-center 
+           transition-[background-color,box-shadow,transform] duration-200 flex items-center justify-center 
            disabled:opacity-70 disabled:cursor-not-allowed;
   }
 
@@ -111,13 +111,14 @@ html {
 
 body { background: var(--spatial-950); color: var(--spatial-text); }
 
-section[id] { scroll-margin-top: 6rem; }
-
-.transition-all {
-  transition-duration: 300ms;
-}
+section[id], main h1 { scroll-margin-top: 6rem; }
 
 *:focus-visible {
   outline: 2px solid theme('colors.primary.DEFAULT');
   outline-offset: 2px;
+}
+
+button, a, input, select {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }

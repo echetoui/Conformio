@@ -83,7 +83,7 @@
 .spatial-button:focus-visible,
 .spatial-button-secondary:focus-visible { outline: 2px solid var(--spatial-cyan); outline-offset: 3px; }
 
-.cookie-consent-panel { left: 1rem; right: 1rem; }
+.cookie-consent-panel { left: 1rem; right: 1rem; overscroll-behavior: contain; }
 @media (min-width: 768px) {
   .cookie-consent-panel { left: 0; margin-inline: auto; right: 0; width: min(54rem, calc(100% - 2.5rem)); }
 }

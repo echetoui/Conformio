@@ -50,10 +50,9 @@ const Benefits = () => {
 
         <div className="spatial-editorial-grid spatial-benefits-grid">
           {benefits.map((benefit, index) => (
-            <div
+            <article
               key={index}
               className={`spatial-editorial-card ${index === 0 ? 'spatial-editorial-card-large' : index === 1 ? 'spatial-editorial-card-small' : ''}`}
-              role="article"
               aria-labelledby={`benefit-title-${index}`}
             >
               <SpatialIllustration
@@ -71,7 +70,7 @@ const Benefits = () => {
                   {benefit.description}
                 </p>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>

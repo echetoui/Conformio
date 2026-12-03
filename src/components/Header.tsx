@@ -3,7 +3,7 @@ import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useEffect, useRef } from 'react';
 
 export function Header() {
@@ -14,8 +14,10 @@ export function Header() {
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const wasMenuOpenRef = useRef(false);
 
-  const startFreeTrial = () => {
-    window.open('https://cal.com/conformio', '_blank', 'noopener,noreferrer');
+  const handleAnchorClick = (event: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    handleNavigation(href);
   };
 
   const navItems = [
@@ -90,16 +92,10 @@ export function Header() {
       <div className="spatial-header-inner mx-auto max-w-7xl">
         <div className="flex items-center justify-between h-full">
           {/* Logo */}
-          <motion.button 
-            onClick={() => navigate(`/${language}`)}
-            className="focus-ring relative flex items-center rounded-lg"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            transition={{ type: "spring", stiffness: 400, damping: 17 }}
-          >
+          <Link to={`/${language}`} className="focus-ring relative flex items-center rounded-lg">
             <span className="text-2xl font-bold tracking-tight text-cyan-200">Conformio</span>
             <span className="sr-only">Accueil</span>
-          </motion.button>
+          </Link>
 
           {/* Navigation desktop */}
           <nav className="hidden lg:flex items-center gap-8" aria-label="Menu principal">
@@ -107,10 +103,7 @@ export function Header() {
               <motion.a
                 key={index}
                 href={item.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavigation(item.href);
-                }}
+                onClick={(e) => handleAnchorClick(e, item.href)}
                 className="focus-ring rounded-md text-slate-300 hover:text-cyan-200"
                 whileHover={{ y: -2 }}
                 transition={{ type: "spring", stiffness: 400 }}
@@ -122,14 +115,16 @@ export function Header() {
 
           {/* Actions desktop */}
           <div className="hidden lg:flex items-center gap-4">
-            <motion.button
-              onClick={startFreeTrial}
+            <motion.a
+              href="https://cal.com/conformio"
+              target="_blank"
+              rel="noopener noreferrer"
               className="spatial-button px-4 py-2 text-sm"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
               {language === 'fr' ? 'Commencer l\'essai gratuit' : 'Start free trial'}
-            </motion.button>
+            </motion.a>
             <motion.button
               onClick={toggleLanguage}
               className="focus-ring rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:text-cyan-200"
@@ -166,10 +161,10 @@ export function Header() {
           {isMenuOpen && (
             <motion.div
               ref={mobileMenuRef}
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              className="absolute left-0 right-0 top-16 z-50 border-b border-white/10 bg-slate-950/95 shadow-2xl shadow-cyan-950/20 backdrop-blur-xl lg:hidden"
+              initial={{ opacity: 0, scaleY: 0 }}
+              animate={{ opacity: 1, scaleY: 1 }}
+              exit={{ opacity: 0, scaleY: 0 }}
+              className="absolute left-0 right-0 top-16 z-50 origin-top border-b border-white/10 bg-slate-950/95 shadow-2xl shadow-cyan-950/20 backdrop-blur-xl lg:hidden"
               id="mobile-menu"
             >
               <div className="px-4 pt-2 pb-3 space-y-1">
@@ -177,24 +172,23 @@ export function Header() {
                   <motion.a
                     key={index}
                     href={item.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleNavigation(item.href);
-                    }}
+                    onClick={(e) => handleAnchorClick(e, item.href)}
                     className="focus-ring block w-full rounded-md px-3 py-2 text-left text-base font-medium text-slate-200 hover:bg-white/10 hover:text-cyan-200"
                     whileHover={{ x: 4 }}
                   >
                     {item.label}
                   </motion.a>
                 ))}
-                <motion.button
-                  onClick={startFreeTrial}
+                <motion.a
+                  href="https://cal.com/conformio"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="spatial-button mt-4 w-full px-4 py-2 text-sm"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
                   {language === 'fr' ? 'Commencer l\'essai gratuit' : 'Start free trial'}
-                </motion.button>
+                </motion.a>
                 <motion.button
                   onClick={toggleLanguage}
                   className="focus-ring mt-2 inline-flex w-full items-center justify-center rounded-lg bg-white/10 px-4 py-2 text-sm font-medium text-slate-200 hover:bg-white/15"

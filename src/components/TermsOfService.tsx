@@ -22,7 +22,7 @@ const TermsOfService = () => {
             Contact
           </Link>
         </nav>
-        <h1 tabIndex={-1} className="text-3xl font-bold text-gray-900 mb-8 focus:outline-none">
+        <h1 tabIndex={-1} className="text-3xl font-bold text-gray-900 mb-8">
           {language === 'fr' ? 'Conditions d\'Utilisation' : 'Terms of Service'}
         </h1>
         
