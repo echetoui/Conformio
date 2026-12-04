@@ -13,6 +13,14 @@ function renderConsent() {
 }
 
 describe('CookieConsent', () => {
+  it('shows the consent dialog on the first visit', async () => {
+    renderConsent();
+
+    await waitFor(() => expect(screen.getByRole('dialog')).toBeTruthy());
+    expect(screen.getByRole('button', { name: 'Accept' })).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Decline' })).toBeVisible();
+  });
+
   it('stores refusal and does not add the Analytics script', () => {
     renderConsent();
 

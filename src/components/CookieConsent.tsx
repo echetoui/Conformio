@@ -3,8 +3,19 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../context/LanguageContext';
 import { disableAnalytics, loadAnalytics } from '../services/analyticsService';
 
+function shouldShowConsent(): boolean {
+  if (typeof window === 'undefined') return false;
+
+  try {
+    const consent = window.localStorage.getItem('cookieConsent');
+    return consent !== 'accepted' && consent !== 'declined';
+  } catch {
+    return true;
+  }
+}
+
 const CookieConsent = () => {
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(shouldShowConsent);
   const { language } = useLanguage();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
@@ -13,8 +24,6 @@ const CookieConsent = () => {
     const consent = localStorage.getItem('cookieConsent');
     if (consent === 'accepted') {
       loadAnalytics();
-    } else if (!consent) {
-      setIsVisible(true);
     }
 
     const openSettings = () => setIsVisible(true);
@@ -30,9 +39,13 @@ const CookieConsent = () => {
 
     if (isVisible && !isOpen) {
       previousFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-      if (typeof dialog.showModal === 'function') {
-        dialog.showModal();
-      } else {
+      try {
+        if (typeof dialog.showModal === 'function') {
+          dialog.showModal();
+        } else {
+          dialog.setAttribute('open', '');
+        }
+      } catch {
         // Keep tests and older embedded browsers usable while native dialog support loads.
         dialog.setAttribute('open', '');
       }
