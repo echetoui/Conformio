@@ -9,6 +9,7 @@
 # Production
 /build
 /dist
+/dist-ssr
 
 # Misc
 .DS_Store

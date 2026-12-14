@@ -1,8 +1,8 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
 
 // https://vitejs.dev/config/
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   base: '/',
   plugins: [
     react(),
@@ -13,30 +13,34 @@ export default defineConfig({
     // Vercel's automatic compression provides better compatibility.
   ],
   optimizeDeps: {
-    include: ['react', 'react-dom', 'react-router-dom', 'framer-motion', 'lucide-react'],
+    include: ['react', 'react-dom', 'react-router-dom', 'lucide-react'],
     esbuildOptions: {
-      target: 'esnext'
-    }
+      target: 'esnext',
+    },
+  },
+  ssr: {
+    noExternal: ['react-helmet-async'],
   },
   build: {
-    outDir: 'dist',
+    outDir: isSsrBuild ? 'dist-ssr' : 'dist',
     assetsDir: 'assets',
     target: 'esnext',
     cssTarget: 'chrome61',
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          'react-vendor': ['react', 'react-dom', 'react-router-dom'],
-          'framer-motion': ['framer-motion'],
-          'lucide-react': ['lucide-react'],
+    rollupOptions: isSsrBuild
+      ? {}
+      : {
+          output: {
+            manualChunks: {
+              'react-vendor': ['react', 'react-dom', 'react-router-dom'],
+              'lucide-react': ['lucide-react'],
+            },
+            entryFileNames: 'assets/[name].[hash].js',
+            chunkFileNames: 'assets/[name].[hash].js',
+            assetFileNames: 'assets/[name].[hash].[ext]',
+          },
         },
-        entryFileNames: 'assets/[name].[hash].js',
-        chunkFileNames: 'assets/[name].[hash].js',
-        assetFileNames: 'assets/[name].[hash].[ext]'
-      },
-    },
     chunkSizeWarningLimit: 1000,
-    minify: 'terser',
+    minify: isSsrBuild ? false : 'terser',
     terserOptions: {
       compress: {
         drop_console: true,
@@ -44,11 +48,11 @@ export default defineConfig({
         pure_funcs: ['console.log', 'console.info', 'console.debug', 'console.trace'],
       },
       format: {
-        comments: false
-      }
+        comments: false,
+      },
     },
-    sourcemap: true,
-    reportCompressedSize: true
+    sourcemap: false,
+    reportCompressedSize: true,
   },
   css: {
     modules: {
@@ -58,16 +62,16 @@ export default defineConfig({
     devSourcemap: true,
     preprocessorOptions: {
       scss: {
-        additionalData: `@import "./src/styles/variables.scss";`
-      }
-    }
+        additionalData: `@import "./src/styles/variables.scss";`,
+      },
+    },
   },
   resolve: {
     alias: {
       '@': '/src',
       '@components': '/src/components',
-      '@styles': '/src/styles'
-    }
+      '@styles': '/src/styles',
+    },
   },
   server: {
     headers: {
@@ -79,6 +83,6 @@ export default defineConfig({
   },
   preview: {
     port: 3000,
-    open: true
-  }
-})
+    open: true,
+  },
+}));

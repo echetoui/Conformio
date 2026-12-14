@@ -1,59 +1,123 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr-CA">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Conformio - Votre partenaire de confiance pour la conformité SOC 2, ISO 27001 et TGV au Québec. Solutions sur mesure pour votre entreprise." />
     <meta name="author" content="Conformio" />
-    <meta name="keywords" content="SOC 2, ISO 27001, TGV, conformité, Québec, cybersécurité, audit, certification" />
-    <meta property="og:title" content="Conformio - Solutions de Conformité SOC 2, ISO 27001 et TGV" />
-    <meta property="og:description" content="Votre partenaire de confiance pour la conformité SOC 2, ISO 27001 et TGV au Québec. Solutions sur mesure pour votre entreprise." />
-    <meta property="og:image" content="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+    <!--seo-head-start-->
+    <title>Conformio | Conformité Loi 25, SOC 2, ISO 27001 et TGV au Québec</title>
+    <meta name="description" content="Automatisez votre conformité Loi 25, SOC 2, ISO 27001 et TGV au Québec. Collecte de preuves, plan d'action et suivi en temps réel pour startups et PME." />
+    <link rel="canonical" href="https://conformio.ca/" />
+    <link rel="alternate" hreflang="fr-CA" href="https://conformio.ca/" />
+    <link rel="alternate" hreflang="en-CA" href="https://conformio.ca/en" />
+    <link rel="alternate" hreflang="x-default" href="https://conformio.ca/" />
+    <meta property="og:type" content="website" />
     <meta property="og:url" content="https://conformio.ca/" />
-    <meta property="og:site_name" content="Conformio - Solutions de Conformité" />
+    <meta property="og:locale" content="fr_CA" />
+    <meta property="og:locale:alternate" content="en_CA" />
+    <meta property="og:title" content="Conformio | Conformité Loi 25, SOC 2, ISO 27001 et TGV au Québec" />
+    <meta property="og:description" content="Automatisez votre conformité Loi 25, SOC 2, ISO 27001 et TGV au Québec. Collecte de preuves, plan d'action et suivi en temps réel pour startups et PME." />
+    <meta property="og:image" content="https://conformio.ca/og-image-fr.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:title" content="Conformio | Conformité Loi 25, SOC 2, ISO 27001 et TGV au Québec" />
+    <meta name="twitter:description" content="Automatisez votre conformité Loi 25, SOC 2, ISO 27001 et TGV au Québec. Collecte de preuves, plan d'action et suivi en temps réel pour startups et PME." />
+    <meta name="twitter:image" content="https://conformio.ca/og-image-fr.png" />
+    <!--seo-head-end-->
+    <meta property="og:site_name" content="Conformio" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Conformio - Solutions de Conformité" />
-    <meta name="twitter:description" content="Votre partenaire de confiance pour la conformité SOC 2, ISO 27001 et TGV au Québec." />
-    <meta name="twitter:image" content="/logo.svg" />
-    <title>Conformio - Solutions de Conformité SOC 2, ISO 27001 et TGV</title>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Conformio",
-        "url": "https://echetoui.github.io/Conformio/",
-        "logo": "/logo.svg",
-        "description": "Votre partenaire de confiance pour la conformité SOC 2, ISO 27001 et TGV au Québec.",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Québec",
-          "addressRegion": "QC",
-          "addressCountry": "CA"
-        },
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "telephone": "+1-XXX-XXX-XXXX",
-          "contactType": "customer service",
-          "email": "contact@conformio.ca"
-        },
-        "sameAs": [
-          "https://linkedin.com/company/conformio",
-          "https://x.com/conformio"
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://conformio.ca/#organization",
+            "name": "Conformio",
+            "url": "https://conformio.ca/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://conformio.ca/logo-512.png",
+              "width": 512,
+              "height": 512
+            },
+            "description": "Plateforme SaaS québécoise d'automatisation de la conformité Loi 25, SOC 2, ISO 27001 et TGV.",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Québec",
+              "addressRegion": "QC",
+              "addressCountry": "CA"
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "customer service",
+              "email": "info@conformio.ca",
+              "areaServed": "CA",
+              "availableLanguage": ["fr-CA", "en-CA"]
+            },
+            "sameAs": [
+              "https://linkedin.com/company/conformio",
+              "https://x.com/conformio"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://conformio.ca/#website",
+            "url": "https://conformio.ca/",
+            "name": "Conformio",
+            "inLanguage": ["fr-CA", "en-CA"],
+            "publisher": {
+              "@id": "https://conformio.ca/#organization"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://conformio.ca/#software",
+            "name": "Conformio",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "url": "https://conformio.ca/",
+            "description": "Automatisation de la conformité cybersécurité et protection des données (Loi 25, SOC 2, ISO 27001, TGV) pour startups et PME au Québec.",
+            "provider": {
+              "@id": "https://conformio.ca/#organization"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "CAD",
+              "description": "Essai gratuit sur demande"
+            }
+          }
         ]
       }
     </script>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YSYYZF227G"></script>
+    <!-- Google Consent Mode v2 (Loi 25 - refus par défaut avant consentement exprès) -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        wait_for_update: 500
+      });
+      try {
+        if (localStorage.getItem('cookieConsent') === 'accepted') {
+          gtag('consent', 'update', { analytics_storage: 'granted' });
+        }
+      } catch (e) {}
       gtag('js', new Date());
-      gtag('config', 'G-YSYYZF227G');
+      gtag('config', 'G-YSYYZF227G', { anonymize_ip: true });
     </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YSYYZF227G"></script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="./src/index.tsx"></script>
+    <div id="root"><!--app-html--></div>
+    <script type="module" src="/src/index.tsx"></script>
   </body>
 </html>

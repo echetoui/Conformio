@@ -1,30 +1,148 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://conformio.ca/#/</loc>
-    <lastmod>2026-01-17</lastmod>
+    <loc>https://conformio.ca/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>1</priority>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://conformio.ca/" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://conformio.ca/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://conformio.ca/" />
   </url>
   <url>
-    <loc>https://conformio.ca/#/privacy</loc>
-    <lastmod>2026-01-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <loc>https://conformio.ca/en</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://conformio.ca/" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://conformio.ca/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://conformio.ca/" />
   </url>
   <url>
-    <loc>https://conformio.ca/#/terms</loc>
-    <lastmod>2026-01-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <loc>https://conformio.ca/loi-25</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://conformio.ca/loi-25" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://conformio.ca/en/bill-25" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://conformio.ca/loi-25" />
   </url>
   <url>
-    <loc>https://conformio.ca/#/contact</loc>
-    <lastmod>2026-01-17</lastmod>
+    <loc>https://conformio.ca/en/bill-25</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://conformio.ca/loi-25" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://conformio.ca/en/bill-25" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://conformio.ca/loi-25" />
+  </url>
+  <url>
+    <loc>https://conformio.ca/soc-2</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://conformio.ca/soc-2" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://conformio.ca/en/soc-2" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://conformio.ca/soc-2" />
+  </url>
+  <url>
+    <loc>https://conformio.ca/en/soc-2</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://conformio.ca/soc-2" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://conformio.ca/en/soc-2" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://conformio.ca/soc-2" />
+  </url>
+  <url>
+    <loc>https://conformio.ca/iso-27001</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://conformio.ca/iso-27001" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://conformio.ca/en/iso-27001" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://conformio.ca/iso-27001" />
+  </url>
+  <url>
+    <loc>https://conformio.ca/en/iso-27001</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://conformio.ca/iso-27001" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://conformio.ca/en/iso-27001" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://conformio.ca/iso-27001" />
+  </url>
+  <url>
+    <loc>https://conformio.ca/tgv-quebec</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://conformio.ca/tgv-quebec" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://conformio.ca/en/tgv-quebec" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://conformio.ca/tgv-quebec" />
+  </url>
+  <url>
+    <loc>https://conformio.ca/en/tgv-quebec</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://conformio.ca/tgv-quebec" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://conformio.ca/en/tgv-quebec" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://conformio.ca/tgv-quebec" />
+  </url>
+  <url>
+    <loc>https://conformio.ca/a-propos</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://conformio.ca/a-propos" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://conformio.ca/en/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://conformio.ca/a-propos" />
+  </url>
+  <url>
+    <loc>https://conformio.ca/en/about</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://conformio.ca/a-propos" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://conformio.ca/en/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://conformio.ca/a-propos" />
+  </url>
+  <url>
+    <loc>https://conformio.ca/privacy</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://conformio.ca/privacy" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://conformio.ca/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://conformio.ca/privacy" />
+  </url>
+  <url>
+    <loc>https://conformio.ca/en/privacy</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://conformio.ca/privacy" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://conformio.ca/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://conformio.ca/privacy" />
+  </url>
+  <url>
+    <loc>https://conformio.ca/terms</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://conformio.ca/terms" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://conformio.ca/en/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://conformio.ca/terms" />
+  </url>
+  <url>
+    <loc>https://conformio.ca/en/terms</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://conformio.ca/terms" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://conformio.ca/en/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://conformio.ca/terms" />
   </url>
 </urlset>

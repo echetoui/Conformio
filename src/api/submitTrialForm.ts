@@ -1,6 +1,6 @@
 /**
  * Submit trial form data using Formspree
- * This is a serverless solution that doesn't require a backend
+ * This is a serverless solution that doesn't require a backend.
  */
 
 export interface TrialFormData {
@@ -10,28 +10,26 @@ export interface TrialFormData {
   teamSize: string;
   objectives: string[];
   utmSource?: string;
+  _gotcha?: string;
 }
 
-/**
- * Submit trial form using Formspree
- * Formspree ID should be set as VITE_FORMSPREE_ID environment variable
- *
- * Get your Formspree ID at: https://formspree.io/
- */
-export async function submitTrialForm(data: TrialFormData): Promise<{ success: boolean; error?: string }> {
-  try {
-    // Get Formspree ID from environment
-    const formspreeId = import.meta.env.VITE_FORMSPREE_ID;
+const DEFAULT_FORMSPREE_ID = 'xrbpvpod';
 
-    if (!formspreeId) {
-      console.error('VITE_FORMSPREE_ID environment variable not set');
-      return {
-        success: false,
-        error: 'Form submission is not configured. Please contact support.',
-      };
+/**
+ * Submit trial form using Formspree.
+ * Uses VITE_FORMSPREE_ID when configured, with fallback to the shared Formspree ID.
+ */
+export async function submitTrialForm(
+  data: TrialFormData
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    // Honeypot anti-spam : ignorer silencieusement les soumissions automatisées
+    if (data._gotcha && data._gotcha.trim().length > 0) {
+      return { success: true };
     }
 
-    // Format data for Formspree
+    const formspreeId = import.meta.env.VITE_FORMSPREE_ID || DEFAULT_FORMSPREE_ID;
+
     const formattedData = {
       fullName: data.fullName,
       email: data.email,
@@ -39,21 +37,21 @@ export async function submitTrialForm(data: TrialFormData): Promise<{ success: b
       teamSize: data.teamSize,
       objectives: data.objectives.join(', '),
       utmSource: data.utmSource || 'direct',
+      _gotcha: data._gotcha || '',
       _subject: 'New Trial Form Submission - Conformio',
       _replyto: data.email,
     };
 
-    // Submit to Formspree
     const response = await fetch(`https://formspree.io/f/${formspreeId}`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
+        Accept: 'application/json',
       },
       body: JSON.stringify(formattedData),
     });
 
     if (!response.ok) {
-      console.error('Formspree error:', response.statusText);
       return {
         success: false,
         error: 'Failed to submit form. Please try again.',
@@ -61,8 +59,7 @@ export async function submitTrialForm(data: TrialFormData): Promise<{ success: b
     }
 
     return { success: true };
-  } catch (error) {
-    console.error('Error submitting trial form:', error);
+  } catch {
     return {
       success: false,
       error: 'An error occurred while submitting the form.',

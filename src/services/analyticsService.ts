@@ -1,30 +1,26 @@
-// Service d'analytique désactivé pour résoudre le problème de page blanche
+// Service d'analytique respectant Google Consent Mode v2 (GA4 géré via gtag dans index.html)
 
-// Fonctions vides qui ne font rien pour éviter les erreurs
-export const trackEvent = (eventName: string, properties: Record<string, any> = {}) => {
-  // Désactivé - remplacé par console.log en développement
-  if (process.env.NODE_ENV === 'development') {
-    console.log('[Analytics]', eventName, properties);
+export const trackEvent = (eventName: string, properties: Record<string, unknown> = {}) => {
+  if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+    window.gtag('event', eventName, properties);
   }
 };
 
-export const identifyUser = (userId: string, userProperties: Record<string, any> = {}) => {
-  // Désactivé
-  if (process.env.NODE_ENV === 'development') {
-    console.log('[Analytics] Identify User', userId, userProperties);
-  }
+export const identifyUser = (_userId: string, _userProperties: Record<string, unknown> = {}) => {
+  // Intentionnellement désactivé pour respecter la minimisation des données (Loi 25)
+  void _userId;
+  void _userProperties;
 };
 
-export const trackPageView = (pageName: string, properties: Record<string, any> = {}) => {
-  // Désactivé
-  if (process.env.NODE_ENV === 'development') {
-    console.log('[Analytics] Page View', pageName, properties);
+export const trackPageView = (pagePath: string, properties: Record<string, unknown> = {}) => {
+  if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+    window.gtag('event', 'page_view', {
+      page_path: pagePath,
+      ...properties,
+    });
   }
 };
 
 export const resetUser = () => {
-  // Désactivé
-  if (process.env.NODE_ENV === 'development') {
-    console.log('[Analytics] Reset User');
-  }
+  // Aucune donnée utilisateur persistée côté analytics
 };

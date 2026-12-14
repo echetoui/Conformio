@@ -1,25 +1,22 @@
-import React, { Suspense, lazy, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { trackPageView } from './services/analyticsService';
 import Hero from './components/Hero';
 import { Header } from './components/Header';
+import Benefits from './components/Benefits';
+import Features from './components/Features';
+import StandardsComparison from './components/StandardsComparison';
+import FAQ from './components/FAQ';
+import TrialForm from './components/TrialForm';
+import Footer from './components/Footer';
+import StandardPillarPage from './components/StandardPillarPage';
+import AboutPage from './components/AboutPage';
+import PrivacyPolicy from './components/PrivacyPolicy';
+import TermsOfService from './components/TermsOfService';
+import NotFoundPage from './components/NotFoundPage';
 import CookieConsent from './components/CookieConsent';
 import { LanguageProvider } from './context/LanguageContext';
 import { PageHelmet } from './components/PageHelmet';
-
-const Benefits = lazy(() => import('./components/Benefits'));
-const Features = lazy(() => import('./components/Features'));
-const FAQ = lazy(() => import('./components/FAQ'));
-const TrialForm = lazy(() => import('./components/TrialForm'));
-const Footer = lazy(() => import('./components/Footer'));
-const PrivacyPolicy = lazy(() => import('./components/PrivacyPolicy'));
-const TermsOfService = lazy(() => import('./components/TermsOfService'));
-
-const SectionLoader = () => (
-  <div className="w-full h-32 flex items-center justify-center">
-    <div className="animate-pulse w-8 h-8 bg-indigo-500 rounded-full"></div>
-  </div>
-);
 
 const HomePage = () => (
   <>
@@ -27,22 +24,13 @@ const HomePage = () => (
     <Header />
     <main>
       <Hero />
-      <Suspense fallback={<SectionLoader />}>
-        <Benefits />
-      </Suspense>
-      <Suspense fallback={<SectionLoader />}>
-        <Features />
-      </Suspense>
-      <Suspense fallback={<SectionLoader />}>
-        <FAQ />
-      </Suspense>
-      <Suspense fallback={<SectionLoader />}>
-        <TrialForm />
-      </Suspense>
+      <Benefits />
+      <Features />
+      <StandardsComparison />
+      <FAQ />
+      <TrialForm />
     </main>
-    <Suspense fallback={<SectionLoader />}>
-      <Footer />
-    </Suspense>
+    <Footer />
     <CookieConsent />
   </>
 );
@@ -58,12 +46,12 @@ const ContactRedirect = () => {
 
   return (
     <>
-      <PageHelmet metaKey="contact" />
+      <PageHelmet metaKey="contact" noindex />
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <h1 className="text-2xl font-bold mb-4">Redirection vers le calendrier...</h1>
           <p className="text-gray-600">
-            Si vous n'êtes pas redirigé automatiquement,{' '}
+            Si vous n&apos;êtes pas redirigé automatiquement,{' '}
             <a
               href="https://cal.com/conformio"
               className="text-blue-600 hover:underline"
@@ -90,18 +78,30 @@ export function App() {
     <LanguageProvider>
       <div className="min-h-screen bg-white font-sans selection:bg-blue-100 selection:text-blue-900">
         <Routes>
+          {/* Routes FR (défaut Québec) */}
           <Route path="/" element={<HomePage />} />
+          <Route path="/loi-25" element={<StandardPillarPage standardKey="loi25" />} />
+          <Route path="/soc-2" element={<StandardPillarPage standardKey="soc2" />} />
+          <Route path="/iso-27001" element={<StandardPillarPage standardKey="iso27001" />} />
+          <Route path="/tgv-quebec" element={<StandardPillarPage standardKey="tgv" />} />
+          <Route path="/a-propos" element={<AboutPage />} />
+          <Route path="/privacy" element={<PrivacyPolicy />} />
+          <Route path="/terms" element={<TermsOfService />} />
           <Route path="/contact" element={<ContactRedirect />} />
-          <Route path="/privacy" element={
-            <Suspense fallback={<SectionLoader />}>
-              <PrivacyPolicy />
-            </Suspense>
-          } />
-          <Route path="/terms" element={
-            <Suspense fallback={<SectionLoader />}>
-              <TermsOfService />
-            </Suspense>
-          } />
+
+          {/* Routes EN */}
+          <Route path="/en" element={<HomePage />} />
+          <Route path="/en/bill-25" element={<StandardPillarPage standardKey="loi25" />} />
+          <Route path="/en/soc-2" element={<StandardPillarPage standardKey="soc2" />} />
+          <Route path="/en/iso-27001" element={<StandardPillarPage standardKey="iso27001" />} />
+          <Route path="/en/tgv-quebec" element={<StandardPillarPage standardKey="tgv" />} />
+          <Route path="/en/about" element={<AboutPage />} />
+          <Route path="/en/privacy" element={<PrivacyPolicy />} />
+          <Route path="/en/terms" element={<TermsOfService />} />
+          <Route path="/en/contact" element={<ContactRedirect />} />
+
+          {/* 404 explicite */}
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </div>
     </LanguageProvider>
